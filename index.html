@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Gift for Bachhaa ❤️</title>
+    <style>
+        @font-face {
+            font-family: 'Tomatoes';
+            src: url('Tomatoes-O8L8.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            background: #fff0f3;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex-direction: row; 
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px; 
+        }
+
+        .left-cartoon {
+            display: flex;
+            align-items: center;
+            margin-right: -10px;
+            margin-top: 85px; 
+        }
+
+        .biu-text {
+            color: #ff4d6d;
+            font-size: 34px;
+            font-weight: normal; 
+            margin-left: 5px;
+            margin-top: -30px; 
+            font-family: 'Tomatoes', cursive; 
+            animation: pulse 0.8s infinite alternate;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            gap: 15px; 
+        }
+
+        .right-heart {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .small-heart {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: red;
+            transform: rotate(45deg);
+            animation: flyFromCartoon 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+        }
+
+        .small-heart::before, .small-heart::after {
+            content: "";
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .small-heart::before { top: -6px; left: 0; }
+        .small-heart::after { left: -6px; top: 0; }
+
+        #typewriter-text {
+            color: #e63946;
+            margin: 0;
+            font-size: 26px;
+            text-align: center;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            min-height: 70px; /* YAHAN FIX HAI: 2 lines ke liye jagah banai */
+            line-height: 1.2;
+            /* white-space: nowrap; <-- Isko hata diya taaki text next line mein ja sake */
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 24px;
+            background-color: #e63946;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        @keyframes flyFromCartoon {
+            0% { 
+                transform: translate(var(--startX), var(--startY)) scale(0) rotate(45deg); 
+                opacity: 0; 
+            }
+            20% {
+                transform: translate(var(--startX), var(--startY)) scale(1.2) rotate(45deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translate(0, 0) scale(1) rotate(45deg); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="left-cartoon">
+            <svg width="130" height="130" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40,100 C40,60 30,30 60,30 C90,30 80,60 80,100" fill="#fff" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                <path d="M45,100 L45,115 M75,100 L75,115" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="4" fill="#333"/>
+                <circle cx="70" cy="50" r="4" fill="#333"/>
+                <ellipse cx="40" cy="55" rx="6" ry="4" fill="#ffb3c6" opacity="0.8"/>
+                <ellipse cx="80" cy="55" rx="6" ry="4" fill="#ffb3c6" opacity="0.8"/>
+                <path d="M55,55 Q60,60 65,55" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                <path d="M40,70 Q30,80 25,75" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                <path d="M78,70 L110,50" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                <path d="M102,40 A4,4 0 0,1 110,40 A4,4 0 0,1 118,40 Q110,50 110,50 Z" fill="#ff4d6d"/>
+            </svg>
+            <span class="biu-text">biu~</span>
+        </div>
+
+        <div class="right-column">
+            <div class="right-heart" id="heart-container"></div>
+            <h1 id="typewriter-text"><span class="cursor"></span></h1>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById("heart-container");
+        
+        const heartGrid = [
+            "  XXX   XXX  ", 
+            " XXXXX XXXXX ", 
+            "XXXXXXXXXXXXX", 
+            "XXXXXXXXXXXXX", 
+            "XXXXXXXXXXXXX", 
+            "XXXXXXXXXXXXX", 
+            " XXXXXXXXXXX ", 
+            "  XXXXXXXXX  ", 
+            "   XXXXXXX   ", 
+            "    XXXXX    ", 
+            "     XXX     ", 
+            "      X      "  
+        ];
+
+        const offsetX = 10; 
+        const offsetY = 20; 
+        const allHearts = [];
+
+        // YAHAN FIX KIYA HAI: Cartoon ki ungli ki Fixed Position 
+        const pointerX = -60; 
+        const pointerY = 100; 
+
+        for (let row = 0; row < heartGrid.length; row++) {
+            for (let col = 0; col < heartGrid[row].length; col++) {
+                if (heartGrid[row][col] === 'X') {
+                    let finalX = col * 22 + offsetX;
+                    let finalY = row * 22 + offsetY;
+                    
+                    let heart = document.createElement("div");
+                    heart.className = "small-heart";
+                    heart.style.left = finalX + "px";
+                    heart.style.top = finalY + "px";
+                    
+                    // Calculation fix: Dil ekdum pointer se nikalenge
+                    let startX = pointerX - finalX; 
+                    let startY = pointerY - finalY; 
+                    
+                    heart.style.setProperty('--startX', startX + 'px');
+                    heart.style.setProperty('--startY', startY + 'px');
+
+                    // Animation left-to-right (column wise)
+                    const distanceMetric = col; 
+                    allHearts.push({ element: heart, metric: distanceMetric });
+                    container.appendChild(heart);
+                }
+            }
+        }
+
+        allHearts.sort((a, b) => a.metric - b.metric);
+
+        allHearts.forEach((heartObj, index) => {
+            const groupSize = 4;
+            const groupIndex = Math.floor(index / groupSize); 
+            let groupBaseDelay = groupIndex * 0.15; 
+            let finalDelay = groupBaseDelay + (Math.random() * 0.05);
+            heartObj.element.style.animationDelay = finalDelay + "s";
+        });
+
+        // ==========================================
+        // 2-LINE TYPEWRITER LOGIC
+        // ==========================================
+        const line1 = "I Love You So Much,";
+        const line2 = "Bachhaa";
+        const textElement = document.getElementById("typewriter-text");
+
+        function typeString(str, callback) {
+            let charIdx = 0;
+            const typeInterval = setInterval(() => {
+                if (charIdx < str.length) {
+                    // Puraana text uthao, naya letter jodo, aur cursor lagao
+                    let currentText = textElement.innerHTML.replace('<span class="cursor"></span>', '');
+                    textElement.innerHTML = currentText + str.charAt(charIdx) + '<span class="cursor"></span>';
+                    charIdx++;
+                } else {
+                    clearInterval(typeInterval); 
+                    if (callback) callback(); 
+                }
+            }, 100); 
+        }
+
+        setTimeout(() => {
+            textElement.innerHTML = '<span class="cursor"></span>'; 
+            
+            // Pehle Line 1 type hogi
+            typeString(line1, () => {
+                // Line 1 ke baad line-break <br> dalo
+                let currentText = textElement.innerHTML.replace('<span class="cursor"></span>', '');
+                textElement.innerHTML = currentText + "<br>" + '<span class="cursor"></span>';
+                
+                // Fir Line 2 ("Bachhaa") type hogi
+                typeString(line2);
+            });
+        }, 2200); 
+    </script>
+</body>
+</html>
+
